@@ -44,9 +44,9 @@ DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
 
 ### 地図生成に関して
 
-処理終了時にマップデータを自動で生成しますが、</br>
-実際にマップを生成するためには、地図の表示範囲を指定する必要があります</br>
-main/mci_mapping/config/cities.json に柏市の例が入っています</br>
+処理終了時にマップを自動生成しますが、</br>
+実際にマップを生成するためには、地図の表示範囲を、緯度経度で指定する必要があります</br>
+main/mci_mapping/config/cities.json に柏市の例が記載されています</br>
 
 - min_lat ： マップ左端
 - max_lat ： マップ右端
