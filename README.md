@@ -4,9 +4,9 @@ MCI推定に際して使用したコード全体 + α
 ## モデル
 
 ■ 路面領域 + ひび割れ領域検出</br>
-YOLOv11-segment に、路面／ひび割れ それぞれについて学習を行ったモデルを使用</br>
-学習の方法等は公式ドキュメント参照</br>
-Ultralytics Docs ： https://docs.ultralytics.com/ja
+  YOLOv11-segment に、路面／ひび割れ それぞれについて学習を行ったモデルを使用</br>
+  学習の方法等は公式ドキュメント参照</br>
+  Ultralytics Docs ： https://docs.ultralytics.com/ja
 
 ■ わだち掘れ深度推定
 
