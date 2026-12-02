@@ -16,6 +16,8 @@ MCI推定に際して使用したコード全体 + α
 - NumPy：数値計算
 - ONNX Runtime：ONNXモデルの実行
 - scikit-image：画像処理
+- pandas：CSVデータ処理
+- PyProj：緯度・経度の座標返還
 - PyTorch：Depth Anything V2の実行
 - その他、各Pythonファイルで使用するライブラリ
 
