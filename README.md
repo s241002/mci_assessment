@@ -17,21 +17,3 @@ DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
 
 今回のシステムでは、軽量化を行うために各モデルファイルをONNX形式に変換しています</br>
 本レポジトリには、ONNX形式への変換に使用したコードを載せています（ onnx/model_export.py ）</br>
-
-
-### 2. ファイルの配置
-
-ダウンロードしたファイルを、以下のフォルダ構成になるように配置してください。
-
-```text
-project/
-├── models/
-│   ├── road_model.onnx
-│   ├── crack_model.onnx
-│   └── Depth-Anything-V2/
-│       ├── depth_anything_v2/
-│       └── checkpoints/
-│           └── depth_anything_v2_vits.pth
-├── pipeline.py
-└── ...
-```
