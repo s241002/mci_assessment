@@ -12,7 +12,7 @@ Ultralytics Docs ： https://docs.ultralytics.com/ja
 DepthAnything V2 を使用</br>
 モデルの使用方法等</br>
 DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
-紹介 & 参照 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2
+紹介 & 参照 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2</br>
 
 ### ONNXモデルの準備
 
