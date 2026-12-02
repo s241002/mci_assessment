@@ -17,7 +17,7 @@ DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
 ### ONNXモデルの準備
 
 今回のシステムでは、軽量化を行うために各モデルファイルをONNX形式に変換しています</br>
-本レポジトリにはONNX形式への変換に使用した
+本レポジトリには、ONNX形式への変換に使用したコードを載せています（ onnx/model_export.py ）</br>
 
 
 ### 2. ファイルの配置
