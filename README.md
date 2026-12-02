@@ -1,6 +1,34 @@
 # 路面評価システム
 MCI推定に際して使用したコード全体 + α
 
+## 実行
+
+### 動作環境
+
+- OS：Windows
+- Python：3.12系
+
+### 必要なライブラリ
+
+本プロジェクトでは、以下のライブラリを使用しています
+
+- OpenCV：画像・動画処理
+- NumPy：数値計算
+- ONNX Runtime：ONNXモデルの実行
+- scikit-image：画像処理
+- PyTorch：Depth Anything V2の実行
+- その他、各Pythonファイルで使用するライブラリ
+
+### ライブラリのインストール
+
+リポジトリ内の `requirements.txt` を使用してインストールしてください。
+
+```bash
+pip install -r requirements.txt
+```
+
+※ モデルの重みファイルはライブラリとは別に用意する必要があります。
+
 ## モデル
 
 ### ■ 路面領域 + ひび割れ領域検出</br>
