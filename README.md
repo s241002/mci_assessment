@@ -46,7 +46,12 @@ DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
 
 処理終了時にマップデータを自動で生成しますが、</br>
 実際にマップを生成するためには、地図の表示範囲を指定する必要があります</br>
-main/mci_mapping/config/cities.json に柏市の例が入っています
+main/mci_mapping/config/cities.json に柏市の例が入っています</br>
+
+- min_lat ： マップ左端
+- max_lat ： マップ右端
+- min_lon ： マップ上端
+- max_lon ： マップ下端
 
 ### ライブラリ
 MapLibre GL JS
