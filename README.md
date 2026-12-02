@@ -20,14 +20,6 @@ MCI推定に際して使用したコード全体 + α
 - PyProj ： 緯度・経度の座標返還
 - PyTorch ： Depth Anything V2の実行
 
-### ライブラリのインストール
-
-リポジトリ内の `requirements.txt` を使用してインストールしてください
-
-```bash
-pip install -r requirements.txt
-```
-
 ## モデル
 
 ### ■ 路面領域 + ひび割れ領域検出</br>
