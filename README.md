@@ -11,8 +11,8 @@ Ultralytics Docs ： https://docs.ultralytics.com/ja
 ■ わだち掘れ深度推定</br>
 DepthAnything V2 を使用</br>
 モデルの使用方法等は以下を参考にするとよい</br>
-DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2
-紹介 & 参照 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2?utm_source=chatgpt.com
+DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
+紹介 & 参照 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2
 
 モデルファイルはリポジトリに含めていないため、以下の手順で手動ダウンロードしてください。
 
