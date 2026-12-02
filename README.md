@@ -4,12 +4,16 @@ MCI推定に際して使用したコード全体 + α
 ## モデル
 
 ■ 路面領域 + ひび割れ領域検出</br>
+
 YOLOv11-segment に、路面／ひび割れ それぞれについて学習を行ったモデルを使用</br>
 学習の方法等は公式ドキュメント参照</br>
 Ultralytics Docs ： https://docs.ultralytics.com/ja
 
 ■ わだち掘れ深度推定
 
+
+DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2
+紹介 & 参照 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2?utm_source=chatgpt.com
 
 モデルファイルはリポジトリに含めていないため、以下の手順で手動ダウンロードしてください。
 
