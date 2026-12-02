@@ -42,6 +42,12 @@ DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
 処理の終了後、専用のレポジトリにデータを push し、地図を生成します</br>
 個人情報保護等の観点から、レポジトリは非公開、許可されたユーザのみがアクセス可能にしています
 
+### 地図生成に関して
+
+処理終了時にマップデータを自動で生成しますが、</br>
+実際にマップを生成するためには、地図の表示範囲を指定する必要があります</br>
+main/mci_mapping/config/cities.json に柏市の例が入っています
+
 ### ライブラリ
 MapLibre GL JS
 (背景地図：CARTO Positron)
