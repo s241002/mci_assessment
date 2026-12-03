@@ -42,6 +42,7 @@ MCI推定に際して使用したコード全体 + α
 
 #### 配置
 
+```
 main/</br>
 </br>
 ├── main_local.py</br>
@@ -67,6 +68,7 @@ main/</br>
     </br>
     └── local_maps/</br>
         └── maps/</br>
+```
 
 ## モデル
 
