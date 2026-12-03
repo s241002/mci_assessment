@@ -120,7 +120,7 @@ def iter_sessions(session_name=None):
         if not sessions:
             raise FileNotFoundError(f"指定セッションがありません: {INPUT_DIR / session_name}")
     if not sessions:
-        raise FileNotFoundError("input内にセッションフォルダがありません。")
+        raise FileNotFoundError("input内にセッションフォルダがありません")
     return sessions
 
 
@@ -287,7 +287,7 @@ def publish_to_github():
     ]
     if unrelated:
         raise RuntimeError(
-            "地図更新以外のステージ済み変更があります。先にコミットするかステージ解除してください: "
+            "地図更新以外の変更があります　先にコミットするかステージ解除してください: "
             + ", ".join(unrelated)
         )
 
@@ -298,14 +298,14 @@ def publish_to_github():
         capture_output=True,
     )
     if diff.returncode == 0:
-        print("[GIT] 公開ファイルに変更がないため、コミット・プッシュをスキップします。")
+        print("[GIT] 公開ファイルに変更がないため、コミット・プッシュをスキップします")
         return
     if diff.returncode != 1:
-        raise RuntimeError("Gitの変更確認に失敗しました。")
+        raise RuntimeError("Gitの変更確認に失敗しました")
 
     run_git_command(["commit", "-m", "Update MCI map data"])
     run_git_command(["push", "origin", "main"])
-    print("[GIT] GitHubへのプッシュが完了しました。")
+    print("[GIT] GitHubへのプッシュが完了しました")
 
 
 def run_map_pipeline():
@@ -328,7 +328,7 @@ def run_map_pipeline():
         check=True,
     )
 
-    print("[MAP] 地図生成完了。テストモードのためGitHubにはプッシュしません。")
+    print("[MAP] 地図生成完了　テストモードのためGitHubにはプッシュしません")
     print(f"[MAP] HTML: {GITHUB_REPO_DIR / 'index.html'}")
 
 
@@ -425,7 +425,7 @@ def run_all(session_name=None):
                 skipped_sessions += 1
 
     if not processed_sessions:
-        raise RuntimeError("処理できたセッションがありません。MCI_data.csvはヘッダーのみです。")
+        raise RuntimeError("処理できたセッションがありません　MCI_data.csvはヘッダーのみです")
 
     print(f"[MCI] sessions={processed_sessions}, skipped={skipped_sessions}, frames={total_frames}")
     print(f"[MCI] CSV: {OUTPUT_PATH}")
@@ -459,7 +459,7 @@ def parse_args():
     parser.add_argument(
         "--session",
         default=None,
-        help="対象セッション名（例: session01）。省略時は全セッション。",
+        help="対象セッション名（例: session01）　省略時は全セッション",
     )
     return parser.parse_args()
 
@@ -472,7 +472,7 @@ def main():
 
     if args.mode == "map":
         if args.session:
-            print("[WARN] mapモードでは--sessionは使用しません。")
+            print("[WARN] mapモードでは--sessionは使用しません")
         run_map_pipeline()
         return
 
@@ -492,7 +492,7 @@ def main():
 
     print("================================")
     print(f" Test completed: mode={args.mode}, processed={total}")
-    print(" ※テストモードではMCI_data.csv・地図・GitHubを更新しません。")
+    print(" ※テストモードではMCI_data.csv・地図・GitHubを更新しません")
     print("================================")
 
 
