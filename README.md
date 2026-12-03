@@ -21,7 +21,7 @@ MCI推定に際して使用したコード全体 + α
 - PyTorch ： Depth Anything V2の実行
 
 </br>
-インストール
+インストール</br>
 
 ```
 python -m pip install -r requirements.txt
