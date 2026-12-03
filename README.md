@@ -58,7 +58,7 @@ main/
 │　 │   └── video.mp4
 │　 ├──session〇〇
 │　 │   ├── sensor_log.csv
-│   …   └── video.mp4
+│   …　 └── video.mp4
 │
 ├── output/
 │
