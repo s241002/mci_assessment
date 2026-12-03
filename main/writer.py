@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parent
 GITHUB_REPO_DIR = ROOT / "Github" / "mci_mapping"
 CONFIG_FILE = GITHUB_REPO_DIR / "config" / "cities.json"
 DEFAULT_INPUT_CANDIDATES = [
-    ROOT / "output" / "MCI_data.csv",  # pipeline.py の標準出力を想定
+    ROOT / "output" / "MCI_data.csv",
     ROOT / "input" / "MCI_data.csv",
-    ROOT / "input" / "mci.csv",        # 旧形式にも対応
+    ROOT / "input" / "mci.csv",
 ]
 DEFAULT_OUTPUT = GITHUB_REPO_DIR / "map_data.csv"
 SOURCE_CRS = "EPSG:4326"
@@ -43,7 +43,7 @@ def find_input_csv(explicit_path: str | None) -> Path:
 
     candidates = "\n".join(f"  - {p.relative_to(ROOT)}" for p in DEFAULT_INPUT_CANDIDATES)
     raise FileNotFoundError(
-        "MCIデータCSVが見つかりません。次のいずれかに配置するか、--input で指定してください。\n"
+        "MCIデータCSVが見つかりません　次のいずれかに配置するか、--input で指定してください\n"
         + candidates
     )
 
@@ -54,7 +54,7 @@ def find_column(df: pd.DataFrame, candidates: list[str], label: str) -> str:
         if candidate.lower() in normalized:
             return normalized[candidate.lower()]
     raise ValueError(
-        f"{label}列が見つかりません。候補={candidates} / 実際の列={list(df.columns)}"
+        f"{label}列が見つかりません　候補={candidates} / 実際の列={list(df.columns)}"
     )
 
 
@@ -67,7 +67,7 @@ def run(input_path: str | Path | None = None, output_path: str | Path | None = N
     grid_size = load_grid_size()
     df = pd.read_csv(input_csv, encoding="utf-8-sig")
     if df.empty:
-        raise ValueError("入力MCI CSVにデータ行がありません。既存の集計CSVは上書きしませんでした。")
+        raise ValueError("入力MCI CSVにデータ行がありません　既存の集計CSVは上書きしませんでした")
 
     lat_col = find_column(df, ["latitude", "lat"], "緯度")
     lon_col = find_column(df, ["longitude", "lon", "lng"], "経度")
@@ -102,7 +102,7 @@ def run(input_path: str | Path | None = None, output_path: str | Path | None = N
     work = work.loc[valid].copy()
 
     if work.empty:
-        raise ValueError("有効な緯度・経度・MCIを持つ行がありません。既存CSVは上書きしませんでした。")
+        raise ValueError("有効な緯度・経度・MCIを持つ行がありません　既存CSVは上書きしませんでした")
 
     transformer = Transformer.from_crs(SOURCE_CRS, TARGET_CRS, always_xy=True)
     x, y = transformer.transform(
@@ -113,7 +113,6 @@ def run(input_path: str | Path | None = None, output_path: str | Path | None = N
     work["grid_x"] = (pd.Series(x, index=work.index) // grid_size).astype("int64")
     work["grid_y"] = (pd.Series(y, index=work.index) // grid_size).astype("int64")
 
-    # 今回読み込んだデータだけで集計する。過去のgrid_master.csvは読み込まない。
     grouped = (
         work.groupby(["grid_x", "grid_y"], as_index=False)
         .agg(
@@ -135,7 +134,6 @@ def run(input_path: str | Path | None = None, output_path: str | Path | None = N
     try:
         grouped.to_csv(temp_csv, index=False, encoding="utf-8-sig")
 
-        # 書き込みが正常終了した場合だけ正式ファイルに置き換える
         temp_csv.replace(output_csv)
 
     except Exception:
@@ -153,7 +151,7 @@ def run(input_path: str | Path | None = None, output_path: str | Path | None = N
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="MCI計測値を10mグリッド単位に集計し、GitHubリポジトリのmap_data.csvを完全上書きします。"
+        description="MCI計測値を10mグリッド単位に集計し、GitHubリポジトリのmap_data.csvを完全上書きします"
     )
     parser.add_argument("--input", help="入力MCI CSV（省略時は候補パスから自動検出）")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="出力CSV")
