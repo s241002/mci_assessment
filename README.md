@@ -54,10 +54,10 @@ main/
 │
 ├── input/
 │　 ├──session○○
-│   │   ├── sensor_log.csv
-│   │   └── video.mp4
+│　 │   ├── sensor_log.csv
+│　 │   └── video.mp4
 │　 ├──session○○
-│   │   ├── sensor_log.csv
+│　 │   ├── sensor_log.csv
 │   …   └── video.mp4
 │
 ├── output/
