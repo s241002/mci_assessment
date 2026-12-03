@@ -20,6 +20,11 @@ MCI推定に際して使用したコード全体 + α
 - PyProj ： 緯度・経度の座標変換
 - PyTorch ： Depth Anything V2の実行
 
+インストール
+```
+python -m pip install -r requirements.txt
+```
+
 ### ■ ファイル配置等
 
 メインのプログラムでは、GitHubへのプッシュの過程を挟んでいるため、そのまま実行することは出来ません</br>
