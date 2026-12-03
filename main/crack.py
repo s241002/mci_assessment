@@ -251,7 +251,7 @@ def get_robust_road_roi(road_mask):
         road_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
     )
     if not contours:
-        raise ValueError("道路領域が見つかりません。")
+        raise ValueError("道路領域が見つかりません")
 
     max_contour = max(contours, key=cv2.contourArea)
     pts = max_contour.reshape(-1, 2)
