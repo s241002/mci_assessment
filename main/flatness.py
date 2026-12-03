@@ -61,7 +61,7 @@ def process_all_sessions(
     base_dir = Path(__file__).parent / log_dir_name
 
     if not base_dir.exists():
-        print(f"エラー: ログフォルダ '{base_dir}' が見つかりません。")
+        print(f"エラー: ログフォルダ '{base_dir}' が見つかりません")
         return
 
     session_folders = sorted(
@@ -69,7 +69,7 @@ def process_all_sessions(
     )
 
     if not session_folders:
-        print(f"'{log_dir_name}' 内にサブフォルダが見つかりませんでした。")
+        print(f"'{log_dir_name}' 内にサブフォルダが見つかりませんでした")
         return
 
     print(f"検出されたセッション数: {len(session_folders)}\n" + "=" * 60)
@@ -89,7 +89,7 @@ def process_all_sessions(
             if csv_candidates:
                 csv_file = csv_candidates[0]
             else:
-                print(f"スキップ: [{session_name}] 内にCSVファイルが存在しません。")
+                print(f"スキップ: [{session_name}] 内にCSVファイルが存在しません")
                 continue
 
         try:
