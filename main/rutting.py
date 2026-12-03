@@ -1,10 +1,8 @@
 
-"""Depth Anything V2 based rut candidate analyzer.
-
+"""
 注意:
-- 単眼の相対深度から物理的なmm値は直接算出できない。
-- 未校正時は D=None とし、MCI用の物理量と混同しない。
-- 左右の相対深度差と候補領域を参考指標として出力する。
+- 単眼の相対深度から物理的なmm値は直接算出できない
+- 左右の相対深度差と候補領域を**参考指標**として出力している
 """
 
 from __future__ import annotations
@@ -27,7 +25,7 @@ class DetectionConfig:
     modes: tuple[str, str, str] = ("very_high", "high", "normal")
     appearance_weight: float = 0.70
 
-    # 左右領域の境界。画像幅に対する割合
+    # 左右領域の境界
     center_ratio: float = 0.50
 
     # 相対深度差を比較する際の周辺領域幅
@@ -43,7 +41,7 @@ def roi_mask(shape, cfg):
     x2 = min(w, round(w * cfg.roi_right))
 
     if x2 <= x1 or y2 <= y1:
-        raise ValueError("ROIが空です。")
+        raise ValueError("ROIが空です")
 
     mask[y1:y2, x1:x2] = 255
     return mask
@@ -205,7 +203,7 @@ def analyze(depth, original_bgr, preprocessed_depth=None,
 
 
 def calculate_relative_side_scores(result, cfg):
-    """左右の候補強度を相対指標として集計する。"""
+    """左右の候補強度を相対指標として集計"""
     score = result["score"]
     roi = result["roi"]
 
@@ -243,12 +241,6 @@ def calculate_relative_side_scores(result, cfg):
 
 
 def estimate_rutting_depth(result, cfg):
-    """
-    相対深度から左右の参考D値を作る。
-
-    注意:
-    返す値は物理的なmmではなく、未校正のmm相当参考値。
-    """
     score = result["depth_fall"]
     roi = result["roi"]
 
@@ -286,15 +278,12 @@ def estimate_rutting_depth(result, cfg):
     left_relative, left_ratio = estimate_side(left_roi)
     right_relative, right_ratio = estimate_side(right_roi)
 
-    # 未校正の便宜的な換算係数。
-    # 実測mmとの対応を示すものではない。
+    # 実測mmとの対応を示すものではない
     scale = 10.0
 
     left_mm_equivalent = left_relative * scale
     right_mm_equivalent = right_relative * scale
 
-    # 両側の候補がない場合も数値を返す。
-    # これは「損傷なし」ではなく「候補を検出できなかった」ことを表す。
     d_estimate = (
         left_mm_equivalent + right_mm_equivalent
     ) / 2.0
@@ -310,7 +299,7 @@ def estimate_rutting_depth(result, cfg):
         "D_right_mm": round(right_mm_equivalent, 2),
         "confidence": round(confidence, 3),
         "calibration_status": "uncalibrated_estimate",
-        "unit_note": "mm相当の参考スコア。物理的なmmではない。",
+        "unit_note": "mm相当の参考スコア",
     }
 
 
@@ -515,7 +504,7 @@ def save_diagnostics(output_folder, original_bgr, result,
         ) if roi_count else 0.0,
         "side_scores": side_scores,
         "diagnostics": result["diagnostics"],
-        "note": "相対指標のみ。物理的なmm値は未校正。",
+        "note": "相対指標のみ",
     }
 
 
@@ -578,8 +567,8 @@ class RuttingAnalyzer:
             from depth_anything_v2.dpt import DepthAnythingV2
         except ImportError as exc:
             raise ImportError(
-                "depth_anything_v2 を読み込めません。"
-                "model_dirが公式リポジトリのルートか確認してください。"
+                "depth_anything_v2 を読み込めません"
+                "model_dirが公式リポジトリのルートか確認してください"
             ) from exc
 
         model_configs = {
@@ -683,8 +672,7 @@ class RuttingAnalyzer:
             "diagnostics": report["diagnostics"],
             "output_dir": str(frame_folder),
             "note": (
-                "未校正の相対深度に基づくmm相当参考値。"
-                "実測わだち深さではありません。"
+                "相対深度に基づくmm相当参考値"
             ),
         }
 
