@@ -79,14 +79,14 @@ main/
 
 #### 実行
 
+- 実行
 ```
 python main_local.py
 ```
-で実行　あるいは
+- 特定のセッションのみ実行
 ```
 python main_local.py --session session〇〇
 ```
-で特定のセッションのみ実行可能
 
 ## モデル
 
