@@ -6,7 +6,7 @@ from skimage.morphology import skeletonize
 
 
 class RoadMaskPredictor:
-    """road_mask.py の YOLOv11-seg 推論処理。"""
+    """YOLOv11-seg 推論処理"""
 
     def __init__(self, model_path, num_threads=4):
         opts = ort.SessionOptions()
@@ -182,7 +182,7 @@ def process_road_mask_simple(
     seed_y_ratio=0.90,
     seed_width_ratio=0.5,
 ):
-    """道路マスクを遠方カット・ノイズ除去し、手前と連結した領域を抽出する。"""
+    """道路マスクの遠方カット・ノイズ除去・連結"""
     h, w = raw_mask.shape
 
     cutoff_y = int(h * far_cutoff_ratio)
@@ -246,7 +246,7 @@ def process_road_mask_simple(
 
 
 def get_robust_road_roi(road_mask):
-    """道路マスク外形からBEV変換用の四隅を取得する。"""
+    """道路マスク外形から四隅を取得"""
     contours, _ = cv2.findContours(
         road_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
     )
@@ -272,7 +272,7 @@ def get_robust_road_roi(road_mask):
 def calculate_crack_ratio_bev(
     road_mask, crack_mask, grid_cols=40, grid_rows=30, cell_px=10
 ):
-    """BEV変換後、ひび割れ骨格を含むグリッド割合からC(%)を算出する。"""
+    """グリッド割合からC(%)を算出"""
     _, road_bin = cv2.threshold(
         road_mask, 127, 255, cv2.THRESH_BINARY
     )
@@ -300,7 +300,6 @@ def calculate_crack_ratio_bev(
         flags=cv2.INTER_NEAREST,
     )
 
-    # 元の crack_analyze.py と同じく、BEV道路領域は全面を有効領域とする。
     bev_road = np.full((bev_h, bev_w), 255, dtype=np.uint8)
 
     bev_skel_bool = skeletonize(bev_crack > 127)
@@ -328,9 +327,8 @@ def calculate_crack_ratio_bev(
 
 class CrackAnalyzer:
     """
-    pipeline.py から呼び出すひび割れ解析クラス。
-
-    calculate(frame) はひび割れ率 C(%) を返す。
+    mainから呼び出されるひび割れ解析クラス
+    ひび割れ率 C(%) を返す
     """
 
     def __init__(
@@ -370,7 +368,6 @@ class CrackAnalyzer:
 
         raw_crack_mask = self.crack_predictor.predict_mask(frame)
 
-        # 道路領域外のひび割れ検出を除外する。
         crack_mask = cv2.bitwise_and(raw_crack_mask, road_mask)
 
         if np.any(road_mask > 127) and np.any(crack_mask > 127):
