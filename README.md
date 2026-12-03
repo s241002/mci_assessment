@@ -58,7 +58,7 @@ main/
 ├── models/
 │　 ├── crack_model.onnx
 │　 ├── road_model.onnx
-│　 └── Depth-Anything-V2/
+│　 └── Depth-Anything-V2/ #手動ダウンロード
 │
 └── local_mci_mapping/
     ├── config/
@@ -67,7 +67,7 @@ main/
     ├── map_gen_local.py
     │
     └── local_maps/
-        └── maps/
+        └── maps/ #自動生成
 ```
 
 ## モデル
