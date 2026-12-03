@@ -25,20 +25,31 @@ MCI推定に際して使用したコード全体 + α
 メインのプログラムでは、GitHubへのプッシュの過程を挟んでいるため、そのまま実行することは出来ません</br>
 実行に使用するファイルは以下の通りです</br>
 
-#### local_mci
+#### local_mci フォルダ
+- main_local.py
+- writer_local.py
+- local_mci_mapping/map_gen_local.py
+
+#### main フォルダ
+- crack.py
+- rutting.py
+- flatness.py
+- models/crack_model.onnx
+- models/road_model.onnx
+- mci_mapping/config/cities.json
 
 ## モデル
 
 ### ■ 路面領域 + ひび割れ領域検出</br>
-YOLOv11-segment に、路面／ひび割れ それぞれについて学習を行ったモデルを使用</br>
-学習の方法等は公式ドキュメント参照</br>
+YOLOv11-segment に、路面／ひび割れ それぞれについて学習を行ったモデルを使用しています</br>
+学習の方法等は公式ドキュメント参照してください</br>
 Ultralytics Docs（ 公式ドキュメント ）： https://docs.ultralytics.com/ja
 
 ### ■ わだち掘れ深度推定</br>
-DepthAnything V2 を使用</br>
-モデルの使用方法等</br>
+DepthAnything V2 を使用しています</br>
+モデルの使用方法やダウンロードは以下を参照してください</br>
 DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
-紹介 & 参照 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2</br></br>
+紹介 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2</br></br>
 
 
 今回のシステムでは、軽量化のためにYOLOモデルファイルをONNX形式に変換しています</br>
