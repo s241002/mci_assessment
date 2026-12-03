@@ -34,7 +34,7 @@ DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
 紹介 & 参照 ： https://huggingface.co/docs/transformers/main/model_doc/depth_anything_v2</br></br>
 
 
-今回のシステムでは、軽量化のために各モデルファイルをONNX形式に変換しています</br>
+今回のシステムでは、軽量化のためにYOLOモデルファイルをONNX形式に変換しています</br>
 本レポジトリには、ONNX形式への変換に使用したコードを載せています（ onnx/model_export.py ）</br>
 
 ## 地図
