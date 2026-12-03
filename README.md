@@ -42,6 +42,31 @@ MCI推定に際して使用したコード全体 + α
 
 #### 配置
 
+main/
+│
+├── main_local.py
+├── writer_local.py
+│
+├── flatness.py
+├── crack.py
+├── rutting.py
+│
+├── input/
+├── output/
+│
+├── models/
+│　 ├── crack_model.onnx
+│　 ├── road_model.onnx
+│　 └── Depth-Anything-V2/
+│
+└── local_mci_mapping/
+    ├── config/
+    │   └── cities.json
+    ├── map_gen_local.py
+    └── local_maps/
+        ├── index.html
+        └── maps/
+
 ## モデル
 
 ### ■ 路面領域 + ひび割れ領域検出</br>
