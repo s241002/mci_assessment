@@ -83,7 +83,6 @@ main/
 ```
 python main_local.py
 ```
-</br>
 - 特定のセッションのみ実行
 ```
 python main_local.py --session session〇〇
