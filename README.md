@@ -17,7 +17,7 @@ MCI推定に際して使用したコード全体 + α
 - ONNX Runtime ： ONNXモデルの実行
 - scikit-image ： 画像処理
 - pandas ： CSVデータ処理
-- PyProj ： 緯度・経度の座標返還
+- PyProj ： 緯度・経度の座標変換
 - PyTorch ： Depth Anything V2の実行
 
 ### ■ ファイル配置等
