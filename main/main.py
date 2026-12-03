@@ -28,7 +28,6 @@ CSV_COLUMNS = [
 
 
 def get_float(data, key, default=0.0):
-    """数値取得。欠損・不正値はdefaultにする。"""
     try:
         value = data.get(key, default)
         if value is None or value == "":
@@ -39,7 +38,6 @@ def get_float(data, key, default=0.0):
 
 
 def load_sensor_data(path):
-    """センサーCSVをframe_idで管理する。"""
     sensor_data = {}
     with open(path, "r", encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
@@ -51,7 +49,7 @@ def load_sensor_data(path):
 
 
 def calculate_mci(C, D, sigma):
-    """既存のMCI計算式。式・最小値判定は変更しない。"""
+    """MCI計算式"""
     C = max(0.0, get_float({"value": C}, "value"))
     D = max(0.0, get_float({"value": D}, "value"))
     sigma = max(0.0, get_float({"value": sigma}, "value"))
@@ -64,7 +62,6 @@ def calculate_mci(C, D, sigma):
 
 
 def calculate_flatness_by_frame(sensor_data, frame_count):
-    """10フレーム単位で平坦性σを計算し、各フレームへ割り当てる。"""
     from flatness import RoadFlatnessCalculator
 
     calculator = RoadFlatnessCalculator(sample_rate_hz=10.0)
@@ -148,7 +145,7 @@ def make_rutting_analyzer(session_dir):
 
 
 def run_video_test(session_dir, mode):
-    """ひび割れまたはわだちだけを実行。MCI・地図・Git更新はしない。"""
+    """テストモード(ひび割れ率／わだち掘れ量)"""
     video_path = session_dir / VIDEO_FILENAME
     if not video_path.is_file():
         print(f"[WARN] {session_dir.name}: {VIDEO_FILENAME} がないためスキップ")
@@ -215,7 +212,7 @@ def run_video_test(session_dir, mode):
 
 
 def run_flatness_test(session_dir):
-    """センサーログだけを使い、平坦性のテストCSVを作る。"""
+    """テストモード(平坦性)"""
     sensor_path = session_dir / SENSOR_FILENAME
     if not sensor_path.is_file():
         print(f"[WARN] {session_dir.name}: {SENSOR_FILENAME} がないためスキップ")
@@ -269,7 +266,6 @@ def run_git_command(args):
 
 
 def publish_to_github():
-    """公開対象の地図データとHTMLだけをコミット・プッシュする。"""
     if not (GITHUB_REPO_DIR / ".git").exists():
         raise FileNotFoundError(f"Gitリポジトリが見つかりません: {GITHUB_REPO_DIR}")
     if not MAP_DATA_PATH.exists():
@@ -313,7 +309,7 @@ def publish_to_github():
 
 
 def run_map_pipeline():
-    """既存のMCI_data.csvから地図だけを再生成する。"""
+    """地図を再生成"""
     if not OUTPUT_PATH.is_file():
         raise FileNotFoundError(f"MCIデータがありません: {OUTPUT_PATH}")
     if not GITHUB_REPO_DIR.exists():
@@ -337,7 +333,6 @@ def run_map_pipeline():
 
 
 def process_session_all(session_dir, csv_writer):
-    """従来の全解析処理。MCI CSVに1フレーム1行で記録する。"""
     video_path = session_dir / VIDEO_FILENAME
     sensor_path = session_dir / SENSOR_FILENAME
     if not video_path.is_file() or not sensor_path.is_file():
@@ -353,7 +348,6 @@ def process_session_all(session_dir, csv_writer):
     sensor_data = load_sensor_data(sensor_path)
     total_frames = get_video_frame_count(video_path)
 
-    # allモードのみ、ひび割れ・わだち両方の解析器を生成する。
     crack_analyzer = make_crack_analyzer(session_dir)
     rutting_analyzer = make_rutting_analyzer(session_dir)
     sigma_by_frame = calculate_flatness_by_frame(sensor_data, total_frames)
@@ -419,7 +413,6 @@ def run_all(session_name=None):
     processed_sessions = 0
     skipped_sessions = 0
 
-    # allモードでは従来どおり、実行開始時にMCI CSVを上書きする。
     with open(OUTPUT_PATH, "w", encoding="utf-8-sig", newline="") as f:
         csv_writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
         csv_writer.writeheader()
