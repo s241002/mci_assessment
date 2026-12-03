@@ -34,8 +34,8 @@ MCI推定に際して使用したコード全体 + α
 - crack.py
 - rutting.py
 - flatness.py
-- models/crack_model.onnx
-- models/road_model.onnx
+- models/crack_model.onnx　# YOLOモデル①
+- models/road_model.onnx　# YOLOモデル②
 - mci_mapping/config/cities.json
 
 ※ DepthAnything V2 モデルについては、次項”モデル”を参照してください</br>
