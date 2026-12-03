@@ -42,31 +42,31 @@ MCI推定に際して使用したコード全体 + α
 
 #### 配置
 
-main/</br>
-│</br>
-├── main_local.py</br>
-├── writer_local.py</br>
-│</br>
-├── flatness.py</br>
-├── crack.py</br>
-├── rutting.py</br>
-│</br>
-├── input/</br>
-├── output/</br>
-│</br>
-├── models/</br>
-│　 ├── crack_model.onnx</br>
-│　 ├── road_model.onnx</br>
-│　 └── Depth-Anything-V2/</br>
-│</br>
-└── local_mci_mapping/</br>
-    ├── config/</br>
-    │   └── cities.json</br>
-    │</br>
-    ├── map_gen_local.py</br>
-    │</br>
-    └── local_maps/</br>
-        └── maps/</br>
+* main/</br>
+* │</br>
+* ├── main_local.py</br>
+* ├── writer_local.py</br>
+* │</br>
+* ├── flatness.py</br>
+* ├── crack.py</br>
+* ├── rutting.py</br>
+* │</br>
+* ├── input/</br>
+* ├── output/</br>
+* │</br>
+* ├── models/</br>
+* │　 ├── crack_model.onnx</br>
+* │　 ├── road_model.onnx</br>
+* │　 └── Depth-Anything-V2/</br>
+* │</br>
+* └── local_mci_mapping/</br>
+*     ├── config/</br>
+*     │   └── cities.json</br>
+*     │</br>
+*     ├── map_gen_local.py</br>
+*     │</br>
+*     └── local_maps/</br>
+*         └── maps/</br>
 
 ## モデル
 
