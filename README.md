@@ -53,10 +53,10 @@ main/
 ├── rutting.py
 │
 ├── input/
-│　 ├──session○○
+│　 ├──session〇〇
 │　 │   ├── sensor_log.csv
 │　 │   └── video.mp4
-│　 ├──session○○
+│　 ├──session〇〇
 │　 │   ├── sensor_log.csv
 │   …   └── video.mp4
 │
