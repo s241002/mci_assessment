@@ -31,6 +31,8 @@ python -m pip install -r requirements.txt
 メインのプログラムでは、GitHubへのプッシュの過程を挟んでいるため、そのまま実行することは出来ません</br>
 実行に使用するファイルは以下の通りです</br>
 
+- requirements.txt
+
 #### local_mci フォルダ
 - main_local.py
 - writer_local.py
@@ -50,6 +52,8 @@ python -m pip install -r requirements.txt
 
 ```
 main/
+│
+├── requirements.txt
 │
 ├── main_local.py
 ├── writer_local.py
