@@ -44,8 +44,8 @@ DepthAnything V2 ： https://github.com/DepthAnything/Depth-Anything-V2</br>
 
 ### 地図生成
 
-マップは処理終了時に自動生成されますが、</br>
-実際にマップを生成するためには、地図の表示範囲を、緯度経度で指定する必要があります</br>
+マップを生成するには、事前に表示範囲を緯度経度で指定しておく必要があります</br>
+複数の範囲を指定することで、地図を複数枚に分けることも可能です</br>
 main/mci_mapping/config/cities.json に柏市の例が記載されています</br>
 
 - min_lat ： マップ左端
