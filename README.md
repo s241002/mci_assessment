@@ -38,6 +38,8 @@ MCI推定に際して使用したコード全体 + α
 - models/road_model.onnx
 - mci_mapping/config/cities.json
 
+※ Depth Anything V2 モデルについては、次項”モデル”を参照してください
+
 ## モデル
 
 ### ■ 路面領域 + ひび割れ領域検出</br>
