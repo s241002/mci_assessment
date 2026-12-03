@@ -38,7 +38,9 @@ MCI推定に際して使用したコード全体 + α
 - models/road_model.onnx
 - mci_mapping/config/cities.json
 
-※ Depth Anything V2 モデルについては、次項”モデル”を参照してください
+※ DepthAnything V2 モデルについては、次項”モデル”を参照してください</br>
+
+#### 配置
 
 ## モデル
 
