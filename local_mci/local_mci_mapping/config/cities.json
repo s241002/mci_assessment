@@ -1,0 +1,15 @@
+{
+  "grid_size_m": 10,
+  "projected_crs": "EPSG:6677",
+  "map_style": "positron",
+  "cities": [
+    {
+      "id": "kashiwa",
+      "name": "柏市",
+      "min_lat": 35.78609455866437,
+      "max_lat": 35.94134855023071,
+      "min_lon": 139.913148115064,
+      "max_lon": 140.11914176542217
+    }
+  ]
+}
