@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 
 class RoadFlatnessCalculator:
     """
-    加速度(Z軸: G単位)とGPS速度(m/s)から、MCI用の平坦性 σ (mm) を算出するクラス
+    加速度と速度から平坦性 σ 算出
     """
     def __init__(self, sample_rate_hz=10.0, min_speed_mps=0.5):
         self.sample_rate_hz = sample_rate_hz
@@ -47,9 +47,6 @@ class RoadFlatnessCalculator:
         }
 
 def plot_single_session_flatness(session_name, raw_accel_data, session_summary_df, output_image_path):
-    """
-    文字要素（タイトル・軸ラベル・凡例・テキスト注釈）を排除した視覚波形のみの描画関数
-    """
     plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 6), sharex=True)
 
