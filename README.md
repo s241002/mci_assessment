@@ -77,6 +77,17 @@ main/
         └── maps/ #自動生成
 ```
 
+#### 実行
+
+```
+python main_local.py
+```
+で実行　あるいは
+```
+python main_local.py --session session〇〇
+```
+で特定のセッションのみ実行可能
+
 ## モデル
 
 ### ■ 路面領域 + ひび割れ領域検出</br>
